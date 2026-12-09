@@ -32,5 +32,29 @@ public class Ambulance {
         return status == AmbulanceStatus.AVAILABLE;
     }
 
+    /* Sends available Ambulance to an emergency */
+    public void dispatch() {
+        if (!isAvailable()) {
+            throw new IllegalStateException("Ambulance " + ambulanceID + " is not available");
+        }
+        status = AmbulanceStatus.DISPATCHED;
+    }
 
+    /* Ambulance arrived at the hospital with the patient */
+    public void markAtHospital() {
+        if (status != AmbulanceStatus.DISPATCHED) {
+            throw new IllegalStateException("Ambulance " + ambulanceID + " is not on a job");
+        }
+        status = AmbulanceStatus.AT_HOSPITAL;
+    }
+
+    /* Ambulance job is done and it is available and can be assigned again */
+    public void release() {
+        status = AmbulanceStatus.AVAILABLE;
+    }
+
+    @Override
+    public String toString() {
+        return ambulanceID + " [" + registrationNumber + "] - " + status;
+    }
 }
