@@ -18,10 +18,10 @@ public class Location {
     public String getAddress() {
         return address;
     }
-    public String getLatitude() {
+    public double getLatitude() {
         return latitude;
     }
-    public String getLongitude() {
+    public double getLongitude() {
         return longitude;
     }
 
