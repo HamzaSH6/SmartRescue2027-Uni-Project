@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+/* An Emergency Incident that is composed of a location and one or more Patients and is reported by an EmergencyReporter */
 public class Emergency {
     private String incidentID;
     private LocalDateTime dateTime;
