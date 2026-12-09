@@ -3,6 +3,7 @@ package model;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import exception.SCERSException;
 
 public class Hospital {
     private String hospitalID;
@@ -60,9 +61,9 @@ public class Hospital {
     }
 
     /* Used when a transfer is confirmed then it reserves the beds and emergency slots for the patients */
-    public void admitPatients(int numberOfPatients) {
+    public void admitPatients(int numberOfPatients) throws SCERSException {
         if (!hasCapacity(numberOfPatients)) {
-            throw new IllegalStateException(name + " does not have room for " + numberOfPatients + " patients");
+            throw new SCERSException(name + " does not have room for " + numberOfPatients + " patients");
         }
         availableBeds -= numberOfPatients;
         emergencyCapacity -= numberOfPatients;
