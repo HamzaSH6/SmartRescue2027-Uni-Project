@@ -29,6 +29,19 @@ public class HospitalTransfer {
         this.transferDateTime = transferDateTime;
     }
 
+    /* Means the patients have arrived and the hospital takes them and the time is recorded */
+    public void confirmTransfer() {
+        if (isConfirmed()) {
+            throw new IllegalStateException("Transfer " + transferID + " is already confirmed");
+        }
+        hospital.admitPatients(patients.size());
+        transferDateTime = LocalDateTime.now();
+    }
+
+    public boolean isConfirmed() {
+        return transferDateTime != null;
+    }
+
     public String getTransferID() {
         return transferID;
     }
