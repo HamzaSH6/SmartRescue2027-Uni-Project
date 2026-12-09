@@ -4,6 +4,7 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import exception.SCERSException;
 
 /* An Emergency Incident that is composed of a location and one or more Patients and is reported by an EmergencyReporter */
 public class Emergency {
@@ -41,38 +42,40 @@ public class Emergency {
     }
 
     /* The operator verifies the report */
-    public void verify() {
+    public void verify() throws SCERSException {
         updateStatus(EmergencyStatus.VERIFIED);
     }
 
     /* The operator assigns an ambulance to a verified emergency */
-    public void assignAmbulance(Ambulance ambulance) {
+    public void assignAmbulance(Ambulance ambulance) throws SCERSException {
         if (status != EmergencyStatus.VERIFIED) {
-            throw new IllegalStateException("Only a verified emergency can have an ambulance assigned");
+            throw new SCERSException("Only a verified emergency can have an ambulance assigned");
         }
         if (this.ambulance != null) {
-            throw new IllegalStateException("Emergency " + incidentID + " already has an ambulance");
+            throw new SCERSException("Emergency " + incidentID + " already has an ambulance");
         }
         ambulance.dispatch();
         this.ambulance = ambulance;
     }
 
     /* Moves the emergency to the next status */
-    public void updateStatus(EmergencyStatus newStatus) {
+    public void updateStatus(EmergencyStatus newStatus) throws SCERSException {
         if (!status.canMoveTo(newStatus)) {
-            throw new IllegalStateException("Cannot move emergency " + incidentID
-                    + " from " + status + " to " + newStatus);
+            throw new SCERSException("Cannot move emergency " + incidentID + " from " + status + " to " + newStatus);
+        }
+        if (newStatus == EmergencyStatus.RESPONDING && ambulance == null) {
+            throw new SCERSException("Emergency " + incidentID + " has no ambulance assigned yet");
         }
         this.status = newStatus;
     }
 
     /* The ambulance team marks the emergency Resolved after the patients are transferred */
-    public void resolve() {
+    public void resolve() throws SCERSException {
         updateStatus(EmergencyStatus.RESOLVED);
     }
 
     /* The operator closes a resolved emergency */
-    public void close() {
+    public void close() throws SCERSException {
         updateStatus(EmergencyStatus.CLOSED);
     }
 

@@ -4,6 +4,7 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import exception.SCERSException;
 
 /* Records Patient Transfer from emergency to a Hospital */
 public class HospitalTransfer {
@@ -30,9 +31,9 @@ public class HospitalTransfer {
     }
 
     /* Means the patients have arrived and the hospital takes them and the time is recorded */
-    public void confirmTransfer() {
+    public void confirmTransfer() throws SCERSException {
         if (isConfirmed()) {
-            throw new IllegalStateException("Transfer " + transferID + " is already confirmed");
+            throw new SCERSException("Transfer " + transferID + " is already confirmed");
         }
         hospital.admitPatients(patients.size());
         transferDateTime = LocalDateTime.now();
