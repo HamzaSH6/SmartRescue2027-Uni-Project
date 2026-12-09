@@ -1,5 +1,7 @@
 package model;
 
+import exception.SCERSException;
+
 /* The Ambulance that can be assigned to an Emergency */
 public class Ambulance {
     private String ambulanceID;
@@ -33,19 +35,11 @@ public class Ambulance {
     }
 
     /* Sends available Ambulance to an emergency */
-    public void dispatch() {
+    public void dispatch() throws SCERSException {
         if (!isAvailable()) {
-            throw new IllegalStateException("Ambulance " + ambulanceID + " is not available");
+            throw new SCERSException("Ambulance " + ambulanceID + " is not available");
         }
         status = AmbulanceStatus.DISPATCHED;
-    }
-
-    /* Ambulance arrived at the hospital with the patient */
-    public void markAtHospital() {
-        if (status != AmbulanceStatus.DISPATCHED) {
-            throw new IllegalStateException("Ambulance " + ambulanceID + " is not on a job");
-        }
-        status = AmbulanceStatus.AT_HOSPITAL;
     }
 
     /* Ambulance job is done and it is available and can be assigned again */
