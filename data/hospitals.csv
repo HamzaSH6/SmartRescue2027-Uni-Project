@@ -1,0 +1,5 @@
+hospitalID,name,availableBeds,emergencyCapacity,specialties
+H-01,Madinaty Hospital,25,8,TRAUMA;GENERAL;ORTHOPAEDICS;CARDIOLOGY
+H-02,Cairo Hospital,12,4,PEDIATRICS;GENERAL
+H-03,Royal Neurology Centre,6,2,NEUROLOGY;GENERAL
+H-04,Alexandria Children Hospital,10,3,CARDIOLOGY;GENERAL
