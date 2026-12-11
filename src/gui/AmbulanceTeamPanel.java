@@ -123,6 +123,12 @@ public class AmbulanceTeamPanel extends BasePanel {
     /* Shows a small form to record the selected patient details */
     private void updatePatient() throws SCERSException {
         Emergency emergency = requireEmergency();
+        if (emergency.getStatus() != EmergencyStatus.ON_SCENE) {
+            throw new SCERSException("Patient details can only be updated while the ambulance is on scene");
+        }
+        if (!frame.getTransferService().getTransfersFor(emergency.getIncidentID()).isEmpty()) {
+            throw new SCERSException("The patients have already been transferred and can no longer be edited");
+        }
         int row = patientTable.getSelectedRow();
         if (row < 0) {
             throw new SCERSException("Please select a patient first");
