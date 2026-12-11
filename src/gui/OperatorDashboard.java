@@ -82,7 +82,19 @@ public class OperatorDashboard extends BasePanel {
     @Override
     public void refresh() {
         Object filter = filterBox.getSelectedItem();
-        List<Emergency> emergencies = (filter instanceof EmergencyStatus) ? frame.getEmergencyManager().getEmergenciesByStatus((EmergencyStatus) filter) : frame.getEmergencyManager().getAllEmergencies();
+        List<Emergency> emergencies;
+        try {
+            if (filter == EmergencyStatus.REPORTED) {
+                emergencies = operator.reviewEmergency(frame.getEmergencyManager()); // Review Emergency use case
+            } else if (filter instanceof EmergencyStatus) {
+                emergencies = frame.getEmergencyManager().getEmergenciesByStatus((EmergencyStatus) filter);
+            } else {
+                emergencies = frame.getEmergencyManager().getAllEmergencies();
+            }
+        } catch (SCERSException e) {
+            showError(e.getMessage());
+            return;
+        }
 
         tableModel.setRowCount(0);
         for (Emergency e : emergencies) {
