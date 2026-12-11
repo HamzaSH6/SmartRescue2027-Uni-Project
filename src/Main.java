@@ -45,7 +45,7 @@ public class Main {
             TransferService transferService = new TransferService(transferRepository, hospitalSelector);
 
             // Users: 1 Operator, 1 team per Ambulance, 1 staff member per Hospital
-            EmergencyOperator operator = new EmergencyOperator("U-001", "Sarah", "07700 900001", "sarah@smartrescue.city", "OP-01", "Day");
+            EmergencyOperator operator = new EmergencyOperator("U-001", "Operator", "07700 900001", "operator@smartrescue.city", "OP-01", "Day");
             List<AmbulanceTeam> teams = new ArrayList<>();
             for (Ambulance ambulance : ambulanceRepository.findAll()) {
                 String id = ambulance.getAmbulanceID();
