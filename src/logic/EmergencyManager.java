@@ -78,6 +78,10 @@ public class EmergencyManager {
 
     /* The ambulance team records a patient's details after assessing them on scene */
     public void updatePatient(Patient patient, String name, int age, String condition, MedicalSpecialty requiredSpecialty) throws SCERSException {
+        Emergency emergency = findEmergency(patient.getIncidentID());
+        if (emergency.getStatus() != EmergencyStatus.ON_SCENE) {
+            throw new SCERSException("Patient details can only be updated while the ambulance is on scene");
+        }
         patient.updateDetails(name, age, condition, requiredSpecialty);
         try {
             patientRepository.update(patient);
